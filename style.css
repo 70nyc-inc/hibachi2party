@@ -3,7 +3,7 @@
    hibachi2partys.com
    ============================================================ */
 
-@import url('https://fonts.googleapis.com/css2?family=Pirata+One&family=Playfair+Display:wght@700;900&family=Inter:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Pirata+One&family=Playfair+Display:wght@700;900&family=Inter:wght@300;400;500;600;700;800;900&display=swap');
 
 /* ---- CSS Variables ---- */
 :root {
@@ -3379,6 +3379,10 @@ footer {
   list-style: none;
   padding: 0;
 }
+.city-areas-section .city-bullet-list {
+  max-width: 1080px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
 .city-bullet-list li {
   background: #fff;
   border: 1px solid var(--border);
@@ -3403,8 +3407,14 @@ footer {
     width: 100%;
   }
   .city-hero-trust-list,
-  .city-bullet-list {
+  .city-bullet-list,
+  .city-areas-section .city-bullet-list {
     grid-template-columns: 1fr;
+  }
+}
+@media (min-width: 769px) and (max-width: 980px) {
+  .city-areas-section .city-bullet-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
@@ -3476,43 +3486,155 @@ footer {
 .booking-video-hero .container {
   width: 100%;
 }
-.booking-video-hero .booking-video-copy { max-width: 760px; }
-.booking-video-hero .breadcrumb,
-.booking-video-hero .breadcrumb a,
-.booking-video-hero .breadcrumb span { color: rgba(255,255,255,0.78); }
-.booking-video-hero .hero-title { color: #fff; margin-bottom: 0.8rem; }
+.booking-video-hero .booking-video-copy {
+  max-width: 940px;
+  margin: 0 auto;
+  text-align: center;
+}
+.booking-video-hero .hero-title {
+  font-family: Inter, system-ui, sans-serif;
+  font-size: 60px;
+  font-weight: 900;
+  line-height: 1.08;
+  letter-spacing: -2.4px;
+  color: #fff;
+  margin: 0;
+  text-align: center;
+}
+.booking-video-hero .hero-title span {
+  color: #F15A24;
+  background: none;
+  -webkit-text-fill-color: #F15A24;
+}
+.booking-video-hero .hero-brand-pill {
+  display: inline-block;
+  margin: 14px 0;
+  padding: 11px 18px;
+  border-radius: 999px;
+  background: #FFD36E;
+  color: #17100D;
+  font-family: Inter, system-ui, sans-serif;
+  font-size: 18px;
+  font-weight: 900;
+  letter-spacing: 0.63px;
+  line-height: 1.15;
+  text-transform: uppercase;
+}
 .booking-video-hero .hero-sub {
-  color: rgba(255,255,255,0.88);
-  max-width: 640px;
-  margin-bottom: 1.25rem;
+  max-width: 740px;
+  margin: 20px auto 0;
+  color: #fff;
+  font-size: 19px;
+  font-weight: 500;
+  line-height: 1.65;
+  text-align: center;
 }
-.booking-video-hero .city-hero-price-row span {
-  background: rgba(17,17,16,0.55);
-  border-color: rgba(255,255,255,0.22);
+.booking-video-hero .hero-price-split {
+  display: flex;
+  justify-content: center;
+  max-width: 540px;
+  margin: 28px auto;
   color: #fff;
 }
-.booking-video-hero .city-hero-trust-list li {
-  background: rgba(17,17,16,0.45);
-  border-color: rgba(255,255,255,0.16);
-  color: rgba(255,255,255,0.9);
+.booking-video-hero .hero-price-split > div {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding: 0 18px;
+  text-align: center;
 }
-.booking-video-hero .btn-outline {
-  border-color: rgba(255,255,255,0.45);
+.booking-video-hero .hero-price-split > div:not(:last-child) {
+  border-right: 1px solid rgba(255,255,255,0.3);
+}
+.booking-video-hero .hero-price-split strong {
+  font-size: 42px;
+  font-weight: 900;
+  letter-spacing: -1.68px;
+  line-height: 1;
+}
+.booking-video-hero .hero-price-split span {
+  font-size: 15px;
+  font-weight: 600;
+}
+.booking-video-hero .hero-serving {
+  max-width: 680px;
+  margin: 0 auto 22px;
   color: #fff;
+  font-size: 16px;
+  line-height: 1.65;
 }
-.booking-video-hero .btn-outline:hover {
-  border-color: #fff;
+.booking-video-hero .hero-book-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+.booking-video-hero .hero-book-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 340px;
+  max-width: 100%;
+  height: 64px;
+  border-radius: 999px;
+  background: #E84226;
+  border: 1px solid #E84226;
   color: #fff;
-  background: rgba(255,255,255,0.12);
+  font-size: 18px;
+  font-weight: 900;
+  letter-spacing: 0.27px;
+  text-decoration: none;
+  box-shadow: 0 5px 24px rgba(242,57,36,0.15);
 }
+.booking-video-hero .hero-book-btn:hover { background: #d63b22; color: #fff; }
+.booking-video-hero .hero-quote-note {
+  margin: 0;
+  color: #F3EDE9;
+  font-size: 12px;
+  line-height: 1.4;
+}
+.booking-video-hero .hero-contact-bar {
+  display: flex;
+  width: 340px;
+  max-width: 100%;
+  border: 1.5px solid rgba(255,255,255,0.9);
+  border-radius: 999px;
+  overflow: hidden;
+}
+.booking-video-hero .hero-contact-bar a {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 48px;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 800;
+  text-decoration: none;
+}
+.booking-video-hero .hero-contact-bar a + a {
+  border-left: 1px solid rgba(255,255,255,0.9);
+}
+.booking-video-hero .hero-contact-bar a:hover { background: rgba(255,255,255,0.1); }
 @media (max-width: 768px) {
   .booking-city .hero.booking-video-hero {
     align-items: center;
     justify-content: center;
     padding-top: var(--nav-height);
-    padding-bottom: var(--nav-height);
+    padding-bottom: 5.5rem;
   }
-  .booking-video-hero .hero-title { font-size: 2.1rem; }
+  .booking-video-hero .hero-title {
+    font-size: 2.45rem;
+    letter-spacing: -1.2px;
+  }
+  .booking-video-hero .hero-brand-pill { font-size: 0.78rem; padding: 8px 12px; }
+  .booking-video-hero .hero-sub { font-size: 0.98rem; }
+  .booking-video-hero .hero-price-split { max-width: 100%; }
+  .booking-video-hero .hero-price-split > div { padding: 0 8px; }
+  .booking-video-hero .hero-price-split strong { font-size: 1.7rem; letter-spacing: -0.8px; }
+  .booking-video-hero .hero-price-split span { font-size: 0.75rem; }
 }
 
 .google-reviews-kicker {
