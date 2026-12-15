@@ -3324,3 +3324,121 @@ footer {
   .page-home .hero-sub-short { font-size: 0.9rem; line-height: 1.6; }
   .page-home .nav-cta .btn-sm { padding: 0.4rem 0.55rem; font-size: 0.72rem; }
 }
+
+/* ============================================================
+   City Landing Layout (Chef2U-like sequence + hero treatment)
+   ============================================================ */
+.city-landing-hero .page-hero-title {
+  margin-bottom: 0.85rem;
+}
+.city-hero-price-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 1rem;
+}
+.city-hero-price-row span {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.4rem 0.8rem;
+  border-radius: 999px;
+  background: #fff;
+  border: 1px solid var(--border);
+  font-weight: 700;
+  font-size: 0.86rem;
+  color: var(--text);
+}
+.city-hero-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+  margin-top: 1rem;
+}
+.city-hero-trust-list {
+  margin-top: 1rem;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.55rem;
+  list-style: none;
+  padding: 0;
+}
+.city-hero-trust-list li {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0.5rem 0.65rem;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+.city-bullet-list {
+  max-width: 900px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.6rem 1rem;
+  list-style: none;
+  padding: 0;
+}
+.city-bullet-list li {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0.75rem 0.9rem;
+  color: var(--text);
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+.city-bullet-list li::before {
+  content: "✓ ";
+  color: var(--primary);
+  font-weight: 700;
+}
+
+@media (max-width: 768px) {
+  .city-hero-cta-row {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+  .city-hero-cta-row .btn {
+    width: 100%;
+  }
+  .city-hero-trust-list,
+  .city-bullet-list {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* City landing sequence blocks */
+.city-marquee-section {
+  background: #111110;
+  color: #fff;
+  border-top: 1px solid rgba(255,255,255,0.08);
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+  overflow: hidden;
+}
+.city-marquee-track {
+  display: flex;
+  gap: 2rem;
+  width: max-content;
+  white-space: nowrap;
+  padding: 0.8rem 0;
+  animation: cityMarquee 26s linear infinite;
+  font-weight: 700;
+  font-size: 0.82rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+@keyframes cityMarquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.city-secondary-cta .cta-buttons {
+  justify-content: center;
+}
+.city-occasions-section .feature-card,
+.city-reviews-section .feature-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.2rem 1.1rem;
+}
