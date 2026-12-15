@@ -3442,3 +3442,63 @@ footer {
   border-radius: var(--radius);
   padding: 1.2rem 1.1rem;
 }
+
+/* Booking city pages: homepage video hero */
+.booking-city .navbar:not(.scrolled) {
+  background: transparent;
+  border-bottom: none;
+  box-shadow: none;
+}
+.booking-city .navbar:not(.scrolled) .nav-menu a { color: rgba(255,255,255,0.78); }
+.booking-city .navbar:not(.scrolled) .nav-menu a:hover,
+.booking-city .navbar:not(.scrolled) .nav-menu a.active { color: #fff; background: rgba(255,255,255,0.1); }
+.booking-city .navbar:not(.scrolled) .hamburger span { background: #fff; }
+.booking-city .navbar:not(.scrolled) .social-link-nav {
+  background: rgba(255,255,255,0.12);
+  border-color: rgba(255,255,255,0.28);
+  color: #fff;
+}
+.booking-city .navbar:not(.scrolled) .nav-logo {
+  padding: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.booking-video-hero {
+  min-height: 100svh;
+  align-items: flex-end;
+  padding-top: calc(var(--nav-height) + 1.5rem);
+  padding-bottom: 3.5rem;
+}
+.booking-video-hero .booking-video-copy { max-width: 760px; }
+.booking-video-hero .breadcrumb,
+.booking-video-hero .breadcrumb a,
+.booking-video-hero .breadcrumb span { color: rgba(255,255,255,0.78); }
+.booking-video-hero .hero-title { color: #fff; margin-bottom: 0.8rem; }
+.booking-video-hero .hero-sub {
+  color: rgba(255,255,255,0.88);
+  max-width: 640px;
+  margin-bottom: 1.25rem;
+}
+.booking-video-hero .city-hero-price-row span {
+  background: rgba(17,17,16,0.55);
+  border-color: rgba(255,255,255,0.22);
+  color: #fff;
+}
+.booking-video-hero .city-hero-trust-list li {
+  background: rgba(17,17,16,0.45);
+  border-color: rgba(255,255,255,0.16);
+  color: rgba(255,255,255,0.9);
+}
+.booking-video-hero .btn-outline {
+  border-color: rgba(255,255,255,0.45);
+  color: #fff;
+}
+.booking-video-hero .btn-outline:hover {
+  border-color: #fff;
+  color: #fff;
+  background: rgba(255,255,255,0.12);
+}
+@media (max-width: 768px) {
+  .booking-video-hero { align-items: center; padding-bottom: 6.5rem; }
+  .booking-video-hero .hero-title { font-size: 2.1rem; }
+}
