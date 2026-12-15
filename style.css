@@ -3514,3 +3514,72 @@ footer {
   }
   .booking-video-hero .hero-title { font-size: 2.1rem; }
 }
+
+.google-reviews-kicker {
+  text-align: center;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: var(--primary);
+  margin-bottom: 0.6rem;
+}
+.google-reviews-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.8rem;
+}
+.google-reviews-head .section-title { margin-bottom: 0; text-align: left; }
+.google-reviews-controls { display: flex; gap: 0.45rem; flex-shrink: 0; }
+.google-reviews-controls button {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: #fff;
+  font-size: 1.15rem;
+  line-height: 1;
+}
+.google-reviews-controls button:hover { border-color: var(--primary); color: var(--primary); }
+.google-reviews-summary {
+  text-align: center;
+  color: var(--text-muted);
+  margin-bottom: 1.4rem;
+}
+.google-review-stars { color: #f5b301; letter-spacing: 0.08em; }
+.google-review-window { overflow: hidden; }
+.google-review-track {
+  display: flex;
+  gap: 1rem;
+  transition: transform 0.45s ease;
+}
+.google-review-card {
+  flex: 0 0 calc(50% - 0.5rem);
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 1.25rem 1.2rem 1.35rem;
+  min-height: 220px;
+}
+.google-review-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  font-weight: 700;
+  margin-bottom: 0.35rem;
+}
+.google-review-top span:last-child { color: var(--text-muted); font-weight: 600; font-size: 0.85rem; }
+.google-review-card blockquote {
+  margin: 0.55rem 0 0;
+  color: var(--text);
+  line-height: 1.6;
+  font-size: 0.98rem;
+}
+@media (max-width: 768px) {
+  .google-reviews-head { flex-direction: column; align-items: flex-start; }
+  .google-review-card { flex-basis: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .google-review-track { transition: none; }
+}

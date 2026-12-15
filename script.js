@@ -215,6 +215,52 @@ function initAmbientEffects() {
 }
 initAmbientEffects();
 
+/* ---- Google review carousel ---- */
+document.querySelectorAll('[data-review-carousel]').forEach((root) => {
+  const track = root.querySelector('.google-review-track');
+  const cards = [...root.querySelectorAll('.google-review-card')];
+  const prev = root.querySelector('[data-review-prev]');
+  const next = root.querySelector('[data-review-next]');
+  const pauseBtn = root.querySelector('[data-review-pause]');
+  if (!track || !cards.length) return;
+
+  let index = 0;
+  let timer = null;
+  let paused = false;
+  const visibleCount = () => window.matchMedia('(max-width: 768px)').matches ? 1 : 2;
+  const maxIndex = () => Math.max(0, cards.length - visibleCount());
+  const render = () => {
+    if (index > maxIndex()) index = 0;
+    const styles = getComputedStyle(track);
+    const gap = parseFloat(styles.columnGap || styles.gap) || 0;
+    const width = cards[0].getBoundingClientRect().width + gap;
+    track.style.transform = `translateX(${-index * width}px)`;
+  };
+  const step = (dir) => {
+    const max = maxIndex();
+    index = dir > 0 ? (index >= max ? 0 : index + 1) : (index <= 0 ? max : index - 1);
+    render();
+  };
+  const stop = () => { if (timer) clearInterval(timer); timer = null; };
+  const start = () => {
+    stop();
+    if (paused || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    timer = setInterval(() => step(1), 5000);
+  };
+  prev?.addEventListener('click', () => { step(-1); start(); });
+  next?.addEventListener('click', () => { step(1); start(); });
+  pauseBtn?.addEventListener('click', () => {
+    paused = !paused;
+    pauseBtn.setAttribute('aria-pressed', paused ? 'true' : 'false');
+    pauseBtn.textContent = paused ? '▶' : 'Ⅱ';
+    pauseBtn.setAttribute('aria-label', paused ? 'Play reviews' : 'Pause reviews');
+    if (paused) stop(); else start();
+  });
+  window.addEventListener('resize', render);
+  render();
+  start();
+});
+
 /* ---- Hero video: mobile MP4 (light), desktop MP4 (full 720p) ---- */
 const heroVideo = document.querySelector('video.hero-bg');
 if (heroVideo) {
