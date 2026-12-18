@@ -57,7 +57,7 @@
   <a class="social-link social-link-nav" href="https://www.facebook.com/hibachi2party" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16" aria-hidden="true"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></a>
 </div>
       <div class="nav-cta">
-        <a href="/book-online" class="btn btn-primary btn-sm">Book Now</a>
+        <a href="#book-now" class="btn btn-primary btn-sm">Book Now</a>
       </div>
       <button class="hamburger" aria-label="Toggle mobile menu" aria-expanded="false">
         <span></span><span></span><span></span>
@@ -280,6 +280,7 @@
     <div class="booking-embed reveal">
       <iframe src="https://app.acuityscheduling.com/schedule.php?owner=31945881&appointmentType=64450562" title="Book Houston, TX hibachi catering" width="100%" height="800" frameborder="0" loading="lazy"></iframe>
     </div>
+    <p style="text-align:center;margin:1rem 0"><a class="btn btn-outline" href="https://app.acuityscheduling.com/schedule.php?owner=31945881&amp;appointmentType=64450562" target="_blank" rel="noopener noreferrer">Open booking in a new tab</a></p>
   </div>
 </section>
 
@@ -291,7 +292,7 @@
     <h2 class="cta-title" id="cta-title">Book Houston, TX Hibachi at Home</h2>
     <p class="cta-sub">Reserve your private hibachi chef in Houston, TX today.</p>
     <div class="cta-buttons">
-      <a href="/book-online" class="btn btn-gold btn-lg">🔥 Book Online Now</a>
+      <a href="#book-now" class="btn btn-gold btn-lg">🔥 Book Online Now</a>
       <a href="tel:+19297597607" class="btn btn-outline btn-lg">📞 Call (929) 759-7607</a>
     </div>
     <p class="cta-note">$500 event minimum · Sales tax is not included — applicable state and local tax may be added based on where your event is held. · Gratuity not included</p>
@@ -356,10 +357,22 @@
 </footer>
 <div class="floating-mobile">
   <a href="tel:+19297597607">Call</a>
-  <a href="/book-online">Book</a>
+  <a href="#book-now">Book</a>
   <a href="sms:19297597607">Text</a>
 </div>
 
 <script src="../../script.js" defer></script>
+<script>
+(function(){
+  var section=document.getElementById('book-now');
+  if(!section)return;
+  section.style.scrollMarginTop='100px';
+  document.addEventListener('click',function(e){
+    var a=e.target.closest('a[href="#book-now"]');
+    if(!a)return;
+    if(typeof window.gtag==='function')window.gtag('event','booking_cta_click',{booking_city:'houston-tx',cta_location:a.closest('.floating-mobile')?'mobile_bar':a.closest('header')?'header':'page'});
+  });
+})();
+</script>
 </body>
 </html>
