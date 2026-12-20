@@ -227,7 +227,11 @@ document.querySelectorAll('[data-review-carousel]').forEach((root) => {
   let index = 0;
   let timer = null;
   let paused = false;
-  const visibleCount = () => window.matchMedia('(max-width: 768px)').matches ? 1 : 2;
+  const visibleCount = () => {
+    if (window.matchMedia('(max-width: 768px)').matches) return 1;
+    if (window.matchMedia('(max-width: 1100px)').matches) return 2;
+    return 4;
+  };
   const maxIndex = () => Math.max(0, cards.length - visibleCount());
   const render = () => {
     if (index > maxIndex()) index = 0;
