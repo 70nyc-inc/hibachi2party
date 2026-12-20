@@ -2463,154 +2463,59 @@ footer {
 }
 .booking-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-  gap: 1rem;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 0.85rem;
 }
 .booking-card {
-  display: block;
+  display: flex;
   position: relative;
-  aspect-ratio: 2 / 1;
-  min-height: 0;
-  border-radius: 12px;
+  min-height: 148px;
+  border-radius: 14px;
   overflow: hidden;
   text-decoration: none;
-  background: #0c1222;
-  --card-accent: #dc2626;
-  transition: transform 0.55s cubic-bezier(0.22,1,0.36,1), box-shadow 0.55s;
+  background: var(--white);
+  border: 1px solid var(--border);
+  color: var(--text);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
 }
-.booking-card.reveal { transition: none; }
+.booking-card.reveal { transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease, opacity 0.35s ease; }
 .booking-card.reveal:not(.visible) { opacity: 0; }
-.booking-card.visible {
-  animation: bookingCardIn 0.85s cubic-bezier(0.22,1,0.36,1) both;
-  animation-delay: var(--card-delay, 0s);
-}
-@keyframes bookingCardIn {
-  from { opacity: 0; transform: translateY(28px) scale(0.97); }
-  to { opacity: 1; transform: translateY(0) scale(1); }
-}
-.booking-card-frame {
-  position: absolute;
-  inset: 0;
-  z-index: 4;
-  border-radius: inherit;
-  border: 1px solid rgba(255,255,255,0.12);
-  pointer-events: none;
-  transition: border-color 0.45s, box-shadow 0.45s;
-}
-.booking-card-gradient {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  --card-glow-1: 18% 22%;
-  --card-glow-2: 82% 78%;
-  --card-angle: 155deg;
-  --card-accent-soft: var(--card-accent);
-  background:
-    radial-gradient(ellipse 92% 72% at var(--card-glow-1), color-mix(in srgb, var(--card-accent) 46%, transparent), transparent 68%),
-    radial-gradient(ellipse 58% 48% at var(--card-glow-2), color-mix(in srgb, var(--card-accent-soft) 30%, transparent), transparent),
-    linear-gradient(var(--card-angle), #0a0f1e 0%, color-mix(in srgb, var(--card-accent) 12%, #121a2e) 44%, #0d1428 100%);
-  transition: filter 0.55s, transform 0.9s cubic-bezier(0.22,1,0.36,1);
-}
-.booking-card-gradient::after {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 3px;
-  background: linear-gradient(90deg, transparent, var(--card-accent), transparent);
-  opacity: 0.8;
-}
-.booking-card::before {
-  content: none;
-}
-.booking-card-shine {
-  position: absolute;
-  inset: -50% -80%;
-  z-index: 3;
-  background: linear-gradient(105deg, transparent 42%, rgba(255,255,255,0.14) 50%, transparent 58%);
-  transform: translateX(-120%) rotate(12deg);
-  transition: transform 0.9s cubic-bezier(0.22,1,0.36,1);
-  pointer-events: none;
-}
-.booking-card-index {
-  position: absolute;
-  top: 0.35rem;
-  right: 0.35rem;
-  z-index: 4;
-  font-family: var(--font-head);
-  font-size: 0.55rem;
-  font-weight: 700;
-  letter-spacing: 0.22em;
-  color: rgba(255,255,255,0.38);
-  transition: color 0.4s;
+.booking-card.visible { opacity: 1; }
+.booking-card-frame,
+.booking-card-gradient,
+.booking-card-shine,
+.booking-card-index,
+.booking-card-sep,
+.booking-card-service {
+  display: none;
 }
 .booking-card-glass {
-  position: absolute;
-  inset: 0.4rem;
-  z-index: 4;
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  gap: 0.4rem;
-  padding: 0.5rem 0.65rem;
-  border-radius: 8px;
-  background: rgba(8,12,24,0.55);
-  border: 1px solid color-mix(in srgb, var(--card-accent) 28%, rgba(255,255,255,0.1));
-  border-left: 2px solid var(--card-accent);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  box-shadow: 0 12px 32px rgba(0,0,0,0.35);
-  transition: transform 0.45s cubic-bezier(0.22,1,0.36,1), border-color 0.45s, background 0.45s;
-}
-.booking-card-glass::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 1.2rem;
-  right: 1.2rem;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(220,38,38,0.55), transparent);
+  justify-content: space-between;
+  gap: 0.7rem;
+  width: 100%;
+  padding: 1rem 1.05rem 0.95rem;
 }
 .booking-card-meta {
   display: flex;
   align-items: center;
-  gap: 0.3rem;
   margin: 0;
 }
 .booking-card-abbr {
-  font-size: 0.58rem;
+  font-size: 0.72rem;
   font-weight: 700;
-  letter-spacing: 0.14em;
-  color: var(--card-accent);
+  letter-spacing: 0.12em;
+  color: var(--primary);
   text-transform: uppercase;
-  padding: 0.14rem 0.42rem;
-  border-radius: 4px;
-  background: color-mix(in srgb, var(--card-accent) 18%, transparent);
-  border: 1px solid color-mix(in srgb, var(--card-accent) 35%, transparent);
-}
-.booking-card-sep {
-  width: 4px;
-  height: 4px;
-  border-radius: 50%;
-  background: rgba(201,162,39,0.55);
-  flex-shrink: 0;
-}
-.booking-card-service {
-  font-size: 0.58rem;
-  font-weight: 500;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: rgba(255,255,255,0.45);
 }
 .booking-card-title {
   font-family: var(--font-head);
-  font-size: clamp(0.9rem, 1.4vw, 1.02rem);
-  font-weight: 900;
-  color: var(--white);
-  line-height: 1.12;
+  font-size: 1.28rem;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.15;
   margin: 0;
-  letter-spacing: 0.01em;
 }
 .booking-card-footer {
   display: flex;
@@ -2622,55 +2527,50 @@ footer {
 .booking-card-cta {
   display: inline-flex;
   align-items: center;
-  gap: 0.3rem;
-  padding: 0.22rem 0.55rem;
-  border-radius: 50px;
-  background: linear-gradient(135deg, var(--primary), var(--primary-dk));
+  gap: 0.35rem;
+  padding: 0.38rem 0.72rem;
+  border-radius: 999px;
+  background: var(--primary);
   color: var(--white);
-  font-size: 0.58rem;
-  font-weight: 800;
-  letter-spacing: 0.12em;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
-  transition: gap 0.35s, box-shadow 0.35s, transform 0.35s;
 }
 .booking-card-cta svg {
-  width: 10px;
-  height: 10px;
+  width: 12px;
+  height: 12px;
   flex-shrink: 0;
-  transition: transform 0.35s;
 }
 .booking-card-price {
-  font-size: 0.58rem;
+  font-size: 0.78rem;
   font-weight: 500;
-  letter-spacing: 0.04em;
-  color: rgba(255,255,255,0.48);
+  color: var(--text-muted);
   white-space: nowrap;
 }
-.booking-card:hover {
-  transform: translateY(-8px);
-  box-shadow: 0 28px 56px rgba(0,0,0,0.35), 0 0 40px rgba(220,38,38,0.1);
+.booking-card:hover,
+.booking-card:focus-visible {
+  transform: translateY(-2px);
+  border-color: #FECACA;
+  box-shadow: 0 10px 24px rgba(17, 24, 39, 0.08);
 }
-.booking-card:hover .booking-card-frame {
-  border-color: rgba(220,38,38,0.45);
-  box-shadow: inset 0 0 0 1px rgba(220,38,38,0.12);
+.booking-card:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
 }
-.booking-card:hover .booking-card-gradient {
-  filter: brightness(1.1);
-  transform: scale(1.03);
+.booking-card:hover .booking-card-cta,
+.booking-card:focus-visible .booking-card-cta {
+  background: var(--primary-dk);
 }
-.booking-card:hover .booking-card-shine { transform: translateX(120%) rotate(12deg); }
-.booking-card:hover .booking-card-index { color: rgba(248,113,113,0.75); }
-.booking-card:hover .booking-card-glass {
-  transform: translateY(-3px);
-  background: rgba(8,12,24,0.68);
-  border-color: color-mix(in srgb, var(--card-accent) 42%, rgba(255,255,255,0.12));
-  box-shadow: 0 12px 32px rgba(0,0,0,0.35), 0 0 24px color-mix(in srgb, var(--card-accent) 22%, transparent);
+@media (prefers-reduced-motion: reduce) {
+  .booking-card,
+  .booking-card.reveal,
+  .booking-card:hover,
+  .booking-card:focus-visible {
+    transition: none;
+    transform: none;
+  }
 }
-.booking-card:hover .booking-card-cta {
-  gap: 0.72rem;
-  box-shadow: 0 6px 20px rgba(220,38,38,0.35);
-}
-.booking-card:hover .booking-card-cta svg { transform: translateX(3px); }
 .booking-wrap { max-width: 900px; margin: 0 auto; }
 .booking-embed {
   background: var(--white);
@@ -2938,32 +2838,29 @@ footer {
     padding: 0.48rem 0.52rem;
   }
   .booking-regions { gap: 2.75rem; }
-  .booking-card { aspect-ratio: 4 / 3; }
-  .booking-card-index { display: none; }
+  .booking-card { min-height: 132px; }
   .booking-card-glass {
-    inset: 0.3rem;
-    padding: 0.35rem 0.4rem;
-    gap: 0.28rem;
+    padding: 0.8rem 0.75rem 0.75rem;
+    gap: 0.45rem;
   }
-  .booking-card-service,
-  .booking-card-sep { display: none; }
   .booking-card-title {
-    font-size: clamp(0.82rem, 3.6vw, 0.95rem);
-    line-height: 1.1;
+    font-size: 1.05rem;
+    line-height: 1.15;
   }
   .booking-card-footer {
     flex-direction: column;
     align-items: stretch;
-    gap: 0.2rem;
+    gap: 0.4rem;
   }
   .booking-card-cta {
     justify-content: center;
-    padding: 0.28rem 0.4rem;
-    font-size: 0.55rem;
+    min-height: 36px;
+    padding: 0.4rem 0.5rem;
+    font-size: 0.68rem;
   }
   .booking-card-price {
     text-align: center;
-    font-size: 0.52rem;
+    font-size: 0.72rem;
   }
   .gallery-item.wide { grid-column: span 2; }
   .gallery-masonry { columns: 2; }
