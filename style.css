@@ -899,7 +899,7 @@ a.btn { cursor: pointer; position: relative; z-index: 1; }
   font-style: italic;
 }
 
-/* ---- Locations Serviced (Hibachi2U-style) ---- */
+/* ---- Locations Serviced ---- */
 .locations-stars-section {
   position: relative;
   overflow: hidden;
@@ -3281,7 +3281,7 @@ footer {
 }
 
 /* ============================================================
-   City Landing Layout (Chef2U-like sequence + hero treatment)
+   City Landing Layout (section sequence + hero treatment)
    ============================================================ */
 .city-landing-hero .page-hero-title {
   margin-bottom: 0.85rem;
